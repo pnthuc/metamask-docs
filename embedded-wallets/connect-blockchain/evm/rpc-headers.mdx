@@ -104,3 +104,15 @@ Perform this operation with caution. Avoid exposing sensitive API keys within cl
 - For sensitive transactions, consider routing through a secure backend server.
 
 :::
+
+### Verifying your RPC endpoint
+
+After configuring your endpoint or backend proxy, verify that the endpoint accepts your authentication headers and returns the expected `eth_chainId` (`0x1` for Ethereum Mainnet) before initializing the Embedded Wallet SDK:
+
+```bash
+curl -s -X POST https://ethereum-rpc.publicnode.com \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+```
+
+To compare third-party EVM RPC providers that require custom headers or API keys, you can browse the [Chain.Love Ethereum API directory](https://eth.chain.love/toolbox/apis) and confirm authentication header requirements and rate limits in each provider's documentation.
